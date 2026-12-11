@@ -16,6 +16,8 @@ Bibliotheques necessaires :  pip install python-docx python-pptx
 import re
 from pathlib import Path
 
+from PIL import Image
+
 from docx import Document
 from docx.shared import Pt as DocxPt, Cm, Inches as DocxInches, RGBColor as DocxRGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -25,7 +27,7 @@ from docx.oxml.ns import qn
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
-from pptx.enum.text import PP_ALIGN
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -49,6 +51,8 @@ PPT_PRINCIPAL = (0x0D, 0x3B, 0x4F)
 PPT_ACCENT = (0x3E, 0x92, 0xB0)
 PPT_TEXTE = (0x2A, 0x2A, 0x2A)
 PPT_BLANC = (0xFF, 0xFF, 0xFF)
+PPT_CARTE_FOND = (0xEE, 0xF4, 0xF6)
+PPT_GRIS_DOUX = (0x90, 0x90, 0x90)
 
 
 def lire_texte(chemin):
@@ -355,6 +359,62 @@ def ajouter_rectangle(slide, x, y, largeur, hauteur, couleur):
     return forme
 
 
+def ajouter_badge(slide, x, y, largeur, hauteur, texte, taille):
+    forme = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, x, y, largeur, hauteur)
+    forme.adjustments[0] = 0.5
+    forme.fill.solid()
+    forme.fill.fore_color.rgb = RGBColor(*PPT_ACCENT)
+    forme.line.fill.background()
+    forme.shadow.inherit = False
+    tf = forme.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.margin_top = 0
+    tf.margin_bottom = 0
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    run = p.add_run()
+    run.text = texte
+    formater(run, taille, gras=True, couleur=PPT_BLANC)
+    return forme
+
+
+def ajouter_carte(slide, x, y, largeur, hauteur, texte, taille):
+    carte = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, x, y, largeur, hauteur)
+    carte.adjustments[0] = 0.07
+    carte.fill.solid()
+    carte.fill.fore_color.rgb = RGBColor(*PPT_CARTE_FOND)
+    carte.line.color.rgb = RGBColor(*PPT_ACCENT)
+    carte.line.width = Pt(1)
+    carte.shadow.inherit = False
+    tf = carte.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.margin_left = Inches(0.28)
+    tf.margin_right = Inches(0.22)
+    tf.margin_top = Inches(0.08)
+    tf.margin_bottom = Inches(0.08)
+    p = tf.paragraphs[0]
+    run_puce = p.add_run()
+    run_puce.text = "●  "
+    formater(run_puce, taille, gras=False, couleur=PPT_ACCENT)
+    run_texte = p.add_run()
+    run_texte.text = texte
+    formater(run_texte, taille, gras=False, couleur=PPT_TEXTE)
+    return carte
+
+
+def ajouter_cadre_image(slide, x, y, largeur, hauteur):
+    cadre = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, x, y, largeur, hauteur)
+    cadre.adjustments[0] = 0.04
+    cadre.fill.solid()
+    cadre.fill.fore_color.rgb = RGBColor(*PPT_CARTE_FOND)
+    cadre.line.color.rgb = RGBColor(*PPT_ACCENT)
+    cadre.line.width = Pt(1)
+    cadre.shadow.inherit = False
+    return cadre
+
+
 def construire_pptx():
     diapos = lire_diapositives()
     prs = Presentation()
@@ -368,9 +428,16 @@ def construire_pptx():
         slide = prs.slides.add_slide(layout_vide)
 
         if index == 0:
-            # Diapo de titre : fond en couleur pleine, texte blanc
+            # Diapo de titre : fond en couleur pleine, badge, titre, puis noms
             ajouter_rectangle(slide, 0, 0, largeur, hauteur, PPT_PRINCIPAL)
             ajouter_rectangle(slide, 0, Inches(4.55), largeur, Pt(3), PPT_ACCENT)
+
+            puces = diapo["puces"]
+            tagline = puces[0] if len(puces) > 0 else ""
+            badge_texte = puces[1] if len(puces) > 1 else "Projet Data Warehouse"
+            noms_texte = puces[2] if len(puces) > 2 else ""
+
+            ajouter_badge(slide, Inches(4.17), Inches(1.75), Inches(5.0), Inches(0.55), badge_texte.upper(), 14)
 
             boite = slide.shapes.add_textbox(Inches(1), Inches(2.6), Inches(11.3), Inches(1.3))
             cadre = boite.text_frame
@@ -381,23 +448,30 @@ def construire_pptx():
             run.text = diapo["titre"]
             formater(run, 40, gras=True, couleur=PPT_BLANC)
 
-            boite2 = slide.shapes.add_textbox(Inches(1), Inches(4.75), Inches(11.3), Inches(2.0))
+            boite2 = slide.shapes.add_textbox(Inches(1.5), Inches(4.85), Inches(10.3), Inches(0.7))
             cadre2 = boite2.text_frame
             cadre2.word_wrap = True
-            premier = True
-            for puce in diapo["puces"]:
-                p = cadre2.paragraphs[0] if premier else cadre2.add_paragraph()
-                premier = False
-                p.alignment = PP_ALIGN.CENTER
-                run = p.add_run()
-                run.text = puce
-                formater(run, 18, gras=False, couleur=PPT_BLANC)
+            p = cadre2.paragraphs[0]
+            p.alignment = PP_ALIGN.CENTER
+            run = p.add_run()
+            run.text = tagline
+            formater(run, 20, gras=False, couleur=PPT_BLANC)
+
+            boite3 = slide.shapes.add_textbox(Inches(1.5), Inches(6.5), Inches(10.3), Inches(0.5))
+            cadre3 = boite3.text_frame
+            cadre3.word_wrap = True
+            p = cadre3.paragraphs[0]
+            p.alignment = PP_ALIGN.CENTER
+            run = p.add_run()
+            run.text = noms_texte
+            formater(run, 14, gras=False, couleur=(0xC9, 0xDD, 0xE4))
         else:
-            # Bande de titre en couleur, contenu sur fond blanc
+            # Bande de titre en couleur, contenu en cartes sur fond blanc
             ajouter_rectangle(slide, 0, 0, largeur, Inches(1.15), PPT_PRINCIPAL)
             ajouter_rectangle(slide, 0, Inches(1.15), largeur, Pt(3), PPT_ACCENT)
+            ajouter_rectangle(slide, 0, Inches(0.3), Inches(0.1), Inches(0.55), PPT_ACCENT)
 
-            boite_titre = slide.shapes.add_textbox(Inches(0.6), Inches(0.22), Inches(11.5), Inches(0.75))
+            boite_titre = slide.shapes.add_textbox(Inches(0.65), Inches(0.22), Inches(11.5), Inches(0.75))
             cadre = boite_titre.text_frame
             cadre.word_wrap = True
             p = cadre.paragraphs[0]
@@ -405,39 +479,53 @@ def construire_pptx():
             run.text = diapo["titre"]
             formater(run, 28, gras=True, couleur=PPT_BLANC)
 
-            largeur_texte = Inches(6.1) if diapo["image"] else Inches(11.9)
-            boite_corps = slide.shapes.add_textbox(Inches(0.7), Inches(1.75), largeur_texte, Inches(5.0))
-            cadre = boite_corps.text_frame
-            cadre.word_wrap = True
-            premier = True
-            for puce in diapo["puces"]:
-                p = cadre.paragraphs[0] if premier else cadre.add_paragraph()
-                premier = False
-                p.space_after = Pt(14)
-                run_puce = p.add_run()
-                run_puce.text = "●  "
-                formater(run_puce, 22, gras=False, couleur=PPT_ACCENT)
-                run_texte = p.add_run()
-                run_texte.text = puce
-                formater(run_texte, 22, gras=False, couleur=PPT_TEXTE)
+            a_image = bool(diapo["image"])
+            largeur_zone = Inches(6.1) if a_image else Inches(11.9)
+            x_zone = Inches(0.7)
+            y0 = 1.55
+            y1 = 6.85
+            puces = diapo["puces"]
+            n = len(puces)
+            if n > 0:
+                gap = 0.18
+                hauteur_carte = min(1.55, (((y1 - y0) - gap * (n - 1)) / n))
+                total = n * hauteur_carte + gap * (n - 1)
+                y_debut = y0 + ((y1 - y0) - total) / 2
+                taille_police = 22 if n <= 3 else 18
+                for i, puce in enumerate(puces):
+                    y = Inches(y_debut + i * (hauteur_carte + gap))
+                    ajouter_carte(slide, x_zone, y, largeur_zone, Inches(hauteur_carte), puce, taille_police)
 
-            if diapo["image"]:
+            if a_image:
+                cadre_x, cadre_y = 7.0, 1.65
+                cadre_l, cadre_h = 5.8, 5.2
+                ajouter_cadre_image(slide, Inches(cadre_x), Inches(cadre_y), Inches(cadre_l), Inches(cadre_h))
                 chemin = BASE_DIR / diapo["image"]
                 if chemin.exists():
-                    image = slide.shapes.add_picture(str(chemin), Inches(7.1), Inches(1.9), width=Inches(5.6))
+                    marge_img = 0.3
+                    l_img = cadre_l - 2 * marge_img
+                    with Image.open(str(chemin)) as im:
+                        ratio = im.size[0] / im.size[1]
+                    h_img = l_img / ratio
+                    if h_img > cadre_h - 2 * marge_img:
+                        h_img = cadre_h - 2 * marge_img
+                        l_img = h_img * ratio
+                    x_img = cadre_x + (cadre_l - l_img) / 2
+                    y_img = cadre_y + (cadre_h - h_img) / 2
+                    slide.shapes.add_picture(str(chemin), Inches(x_img), Inches(y_img), width=Inches(l_img))
 
             # Pied de page discret : nom du projet et numero de diapo
             pied = slide.shapes.add_textbox(Inches(0.6), Inches(7.05), Inches(10.0), Inches(0.35))
             run = pied.text_frame.paragraphs[0].add_run()
             run.text = "Buvart Distribution — Projet Data Warehouse"
-            formater(run, 10, couleur=(0x90, 0x90, 0x90))
+            formater(run, 10, couleur=PPT_GRIS_DOUX)
 
             numero = slide.shapes.add_textbox(Inches(12.3), Inches(7.05), Inches(0.8), Inches(0.35))
             p_num = numero.text_frame.paragraphs[0]
             p_num.alignment = PP_ALIGN.RIGHT
             run = p_num.add_run()
             run.text = str(index + 1)
-            formater(run, 10, couleur=(0x90, 0x90, 0x90))
+            formater(run, 10, couleur=PPT_GRIS_DOUX)
 
         if diapo["notes"]:
             slide.notes_slide.notes_text_frame.text = diapo["notes"]
