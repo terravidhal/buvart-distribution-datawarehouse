@@ -1,10 +1,10 @@
 # Guide Power BI — étape par étape (pour nous, pas à remettre)
 
 Ce guide explique comment construire le fichier Power BI tout seul, avec
-seulement 6 fichiers, 5 relations, 2 hiérarchies, 7 mesures et **une seule
-page** de rapport (7 visuels). Chaque étape dit **quoi faire**,
-**pourquoi**, et **ce qu'on doit obtenir** à la fin. Compter environ
-**45 minutes à 1h**.
+seulement 6 fichiers, 5 relations, 7 mesures et **une seule page** de
+rapport (7 visuels) — pas de hiérarchie, pour rester simple. Chaque étape
+dit **quoi faire**, **pourquoi**, et **ce qu'on doit obtenir** à la fin.
+Compter environ **40 minutes à 1h**.
 
 Dossier des données : `livrables_debutants\ressources\` (les 6 fichiers
 sont déjà copiés ici, pas besoin d'aller les chercher ailleurs)
@@ -129,7 +129,7 @@ Aucune icône d'avertissement à côté des noms de colonnes.
 
 > **Piège fréquent : les 3 colonnes créées à l'étape 2 restent souvent en
 > type Texte**, même si elles contiennent des chiffres. Ça ne se voit pas
-> tout de suite : l'erreur n'apparaît que plus tard, à l'étape 8, quand on
+> tout de suite : l'erreur n'apparaît que plus tard, à l'étape 7, quand on
 > essaie d'afficher une mesure (message *« La fonction SUM ne peut pas
 > fonctionner avec des valeurs de type String »*). Vérifier précisément
 > `montant_ligne`, `montant_ligne_connu` et `cout_ligne` : clic sur
@@ -233,28 +233,15 @@ sélectionné, c'est que ça a bien été enregistré.
 
 ---
 
-## Étape 6 — Créer les 2 hiérarchies
+## Étape 6 — Créer les 7 mesures
 
-**Quoi faire**
-1. Dans `dim_temps`, faire un clic droit sur `annee` → **Créer une
-   hiérarchie**. La nommer `Calendrier`. Puis glisser `trimestre`, `mois`
-   et `jour` dedans, dans cet ordre.
-2. Dans `dim_produit`, faire la même chose avec `famille` → **Créer une
-   hiérarchie**, la nommer `Produit`, puis glisser `categorie` et
-   `nom_produit` dedans.
-
-**Pourquoi**
-Une hiérarchie permet, pendant la démonstration, de cliquer pour descendre
-du détail général (l'année) au détail fin (le jour), puis de remonter.
-C'est ce qu'on appelle le *drill-down* et le *roll-up*.
-
-**Résultat attendu**
-Deux hiérarchies visibles dans la liste des champs, avec une petite flèche
-pour les déplier.
-
----
-
-## Étape 7 — Créer les 7 mesures
+> **Si tu as déjà créé les 2 hiérarchies (Calendrier, Produit) :** elles ne
+> sont pas utilisées par la suite, autant les enlever pour ne garder que le
+> nécessaire. Dans le panneau **Champs**, clic droit sur chaque hiérarchie
+> (`Calendrier` sous `dim_temps`, `Produit` sous `dim_produit`) →
+> **Supprimer**. Ça ne touche à rien d'autre : les colonnes `annee`,
+> `mois`, `famille`... restent disponibles telles quelles, seule la
+> hiérarchie (le regroupement des deux) disparaît.
 
 **Quoi faire**
 Clic droit sur `fait_vente_livraison` → **Nouvelle mesure**, et coller
@@ -299,7 +286,7 @@ de continuer.
 
 ---
 
-## Étape 8 — Construire la page du rapport
+## Étape 7 — Construire la page du rapport
 
 **Une seule page.** Pas besoin de la renommer : laisser « Page 1 » ou
 l'appeler « Buvart Distribution ». On construit **7 visuels, un par un** :
@@ -321,13 +308,15 @@ l'appeler « Buvart Distribution ». On construit **7 visuels, un par un** :
 | 2 | Carte | `marge_brute` dans Valeurs | La marge totale |
 | 3 | Carte | `nombre_bons` dans Valeurs | Le nombre de livraisons |
 | 4 | Carte | `quantite_livree` dans Valeurs | La quantité totale livrée |
-| 5 | Graphique en courbes (ou en colonnes) | la hiérarchie **Calendrier** de `dim_temps` dans Axe X, `ca_net` dans Valeurs | Le chiffre d'affaires mois par mois |
+| 5 | Graphique en courbes (ou en colonnes) | `annee` de `dim_temps` dans Axe X, puis `mois` juste en dessous dans la même zone Axe X, `ca_net` dans Valeurs | Le chiffre d'affaires mois par mois |
 | 6 | Graphique à barres groupées | `nom_depot` de `dim_depot` dans Axe Y, `ca_net` dans Valeurs | Le chiffre d'affaires par dépôt |
 | 7 | Graphique à barres groupées | `famille` de `dim_produit` dans Axe Y, `ca_net` dans Valeurs | Le chiffre d'affaires par famille de produit |
 
-*Ces 3 graphiques répondent aux 3 questions principales du cahier des
-charges (CA par mois, par dépôt, par famille), et le visuel n°5 sert aussi
-à la démonstration du drill-down à l'étape 9.*
+*Pour le visuel 5 : glisser `annee` dans Axe X d'abord, puis glisser `mois`
+dans la même zone Axe X, juste après — Power BI empile les deux champs
+automatiquement, sans qu'il soit besoin de construire une hiérarchie.
+Ces 3 graphiques répondent aux 3 questions principales du cahier des
+charges (CA par mois, par dépôt, par famille).*
 
 **Pourquoi une seule page**
 Le professeur n'a jamais demandé un nombre précis de pages : la consigne
@@ -356,7 +345,7 @@ les montrer.
 
 ---
 
-## Étape 9 — Préparer la démonstration en direct
+## Étape 8 — Préparer la démonstration en direct
 
 **La seule chose à montrer en direct : le clic qui filtre tout.**
 Cliquer sur un dépôt dans le graphique en barres par dépôt → les 4 cartes
@@ -387,12 +376,11 @@ qu'on appelle un **slice** (une tranche) dans le cours.
 Pas besoin de les faire en direct : il suffit de savoir les **définir**
 avec ses mots (déjà dans `04-questions-oral.md`) — par exemple : « le
 drill-down, c'est descendre du détail général au détail fin, comme de
-l'année au mois ; on ne l'a pas démontré en direct pour rester simple,
-mais la hiérarchie Calendrier le permettrait. »
+l'année au mois ; on ne l'a pas démontré en direct pour rester simple. »
 
 ---
 
-## Étape 10 — Finitions et sécurité du jour J
+## Étape 9 — Finitions et sécurité du jour J
 
 **Quoi faire**
 1. Enregistrer le fichier sous `livrables_debutants\powerbi\Buvart_Etoile.pbix`.
