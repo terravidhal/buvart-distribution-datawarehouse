@@ -53,9 +53,9 @@ Notes: Le modèle en flocon reprend la même idée, mais sépare encore les dime
 
 ## Slide: Le tableau de bord Power BI
 - Les données sont importées puis reliées entre elles
-- Quatre pages : vue d'ensemble, produits, clients, livreurs
+- Une page : chiffres clés, chiffre d'affaires par mois, par dépôt, par famille
 - Démonstration en direct
-Notes: Dans Power BI, nous avons importé les données, créé les liaisons entre les dimensions et la table des livraisons, puis construit les six chiffres et les quatre pages du rapport. Nous allons maintenant le montrer en direct.
+Notes: Dans Power BI, nous avons importé les données, créé les liaisons entre les dimensions et la table des livraisons, puis construit les sept chiffres et la page du rapport. Nous allons maintenant le montrer en direct.
 
 ## Slide: Résultats et conclusion
 - 23 149 lignes de livraison, sur deux ans

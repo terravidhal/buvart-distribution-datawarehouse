@@ -1,9 +1,10 @@
 # Guide Power BI — étape par étape (pour nous, pas à remettre)
 
 Ce guide explique comment construire le fichier Power BI tout seul, avec
-seulement 6 fichiers, 5 relations, 2 hiérarchies et 7 mesures. Chaque étape
-dit **quoi faire**, **pourquoi**, et **ce qu'on doit obtenir** à la fin.
-Compter environ **1h à 1h30**.
+seulement 6 fichiers, 5 relations, 2 hiérarchies, 7 mesures et **une seule
+page** de rapport (7 visuels). Chaque étape dit **quoi faire**,
+**pourquoi**, et **ce qu'on doit obtenir** à la fin. Compter environ
+**45 minutes à 1h**.
 
 Dossier des données : `livrables_debutants\ressources\` (les 6 fichiers
 sont déjà copiés ici, pas besoin d'aller les chercher ailleurs)
@@ -286,60 +287,61 @@ de continuer.
 
 ---
 
-## Étape 8 — Construire les 4 pages du rapport
+## Étape 8 — Construire la page du rapport
 
-Sur chaque page : un titre simple, et **3 à 4 visuels maximum**, pas plus.
-Renommer les pages en double-cliquant sur leur onglet, en bas.
+**Une seule page.** Pas besoin de la renommer : laisser « Page 1 » ou
+l'appeler « Buvart Distribution ». On construit **7 visuels, un par un** :
+4 cartes, puis 3 graphiques. Compter 3-4 minutes par visuel.
 
-### Page 1 — Vue d'ensemble
-- 4 cartes (visuel **Carte**) : `ca_net`, `marge_brute`, `nombre_bons`,
-  `quantite_livree`.
-- 1 graphique en courbe : `ca_net` par `annee`/`mois` de `dim_temps`
-  (utiliser la hiérarchie Calendrier).
-- 1 graphique en barres : `ca_net` par `nom_depot` de `dim_depot`.
+**Pour chaque visuel, le geste est toujours le même :**
+1. Cliquer sur un endroit vide de la page (pour désélectionner).
+2. Dans le panneau **Visualisations** (à droite), cliquer sur l'icône du
+   type de visuel souhaité (voir le tableau ci-dessous).
+3. Un cadre vide apparaît sur la page. Glisser le ou les champs demandés
+   depuis le panneau **Champs** vers les zones indiquées (« Valeurs »,
+   « Axe X », « Légende »...) du panneau Visualisations.
+4. Redimensionner le cadre à la souris si besoin, avant de passer au
+   visuel suivant.
 
-*Répond à : le chiffre d'affaires par mois, et par dépôt.*
+| N° | Type de visuel | Champs à glisser | Ce que ça montre |
+|---|---|---|---|
+| 1 | Carte | `ca_net` dans Valeurs | Le chiffre d'affaires total |
+| 2 | Carte | `marge_brute` dans Valeurs | La marge totale |
+| 3 | Carte | `nombre_bons` dans Valeurs | Le nombre de livraisons |
+| 4 | Carte | `quantite_livree` dans Valeurs | La quantité totale livrée |
+| 5 | Graphique en courbes (ou en colonnes) | la hiérarchie **Calendrier** de `dim_temps` dans Axe X, `ca_net` dans Valeurs | Le chiffre d'affaires mois par mois |
+| 6 | Graphique à barres groupées | `nom_depot` de `dim_depot` dans Axe Y, `ca_net` dans Valeurs | Le chiffre d'affaires par dépôt |
+| 7 | Graphique à barres groupées | `famille` de `dim_produit` dans Axe Y, `ca_net` dans Valeurs | Le chiffre d'affaires par famille de produit |
 
-### Page 2 — Produits
-- 1 graphique en barres : `ca_net` et `marge_brute` par `famille` de
-  `dim_produit`.
-- 1 tableau : `nom_produit`, `ca_net`, trié du plus grand au plus petit (10
-  lignes).
+*Ces 3 graphiques répondent aux 3 questions principales du cahier des
+charges (CA par mois, par dépôt, par famille), et le visuel n°5 sert aussi
+à la démonstration du drill-down à l'étape 9.*
 
-*Répond à : quelle famille rapporte le plus.*
-
-### Page 3 — Clients
-- 1 tableau : `nom_client`, `ca_net`, `nombre_bons`, trié du plus grand au
-  plus petit (10 à 20 lignes).
-- 1 graphique en barres : `panier_moyen` par `type_client` de `dim_client`.
-
-*Répond à : qui sont les meilleurs clients.*
-
-### Page 4 — Livreurs et qualité
-- 1 graphique en barres : `quantite_livree` par `nom_livreur` de
-  `dim_livreur`.
-- 1 graphique en barres : `taux_retour` par `nom_depot` de `dim_depot`.
-
-*Répond à : comment se comparent les livreurs, et les retours par dépôt.*
-
-**Pourquoi 4 pages et pas plus**
-Chaque page répond à une ou deux questions précises du cahier des charges.
-Pas besoin d'en ajouter : plus de pages, c'est plus dur à expliquer le jour
-de l'oral.
+**Pourquoi une seule page**
+Le professeur n'a jamais demandé un nombre précis de pages : la consigne
+dit seulement « implémenter sur Power BI ». Une page avec 7 visuels simples
+montre déjà tout ce qu'il faut, et c'est beaucoup plus facile à présenter
+sans se perdre que 4 pages séparées. Les autres chiffres qu'on a calculés
+(`panier_moyen`, `taux_retour`...) restent dans le modèle : s'ils sont
+demandés à l'oral, on peut toujours construire un visuel en direct pour
+les montrer.
 
 ---
 
 ## Étape 9 — Préparer la démonstration en direct
 
-Pendant l'oral, montrer, dans cet ordre, sur la page 1 :
-1. **Cliquer sur un dépôt** dans le graphique en barres → les autres
-   visuels se filtrent tout seuls (c'est un **slice**).
+Pendant l'oral, montrer, dans cet ordre, sur l'unique page :
+1. **Cliquer sur un dépôt** dans le graphique en barres par dépôt → les
+   cartes et les autres graphiques se filtrent tout seuls (c'est un
+   **slice**).
 2. **Cliquer sur l'année 2026 dans la hiérarchie Calendrier** du graphique
    en courbe, puis sur **+** pour descendre au trimestre, puis au mois
    (c'est le **drill-down**) ; cliquer sur **−** pour remonter (le
    **roll-up**).
-3. **Cliquer sur un dépôt, puis sur une famille** dans la page 2 pour
-   montrer qu'on peut croiser deux dimensions (c'est le **dice**).
+3. **Cliquer sur un dépôt, puis en gardant Ctrl enfoncé cliquer sur une
+   famille** dans le graphique par famille, pour montrer qu'on peut croiser
+   deux dimensions en même temps (c'est le **dice**). Cliquer à nouveau sur
+   la même barre pour enlever le filtre.
 
 **Pourquoi**
 Ce sont les opérations d'analyse du cours (Chap. 2) : montrer qu'on sait
@@ -351,9 +353,9 @@ les refaire soi-même, en direct, compte davantage qu'une belle page figée.
 
 **Quoi faire**
 1. Enregistrer le fichier sous `livrables_debutants\powerbi\Buvart_Etoile.pbix`.
-2. Exporter les 4 pages en PDF : ruban **Fichier** → **Exporter** →
+2. Exporter la page en PDF : ruban **Fichier** → **Exporter** →
    **Exporter au format PDF**.
-3. Relire une fois les 7 mesures et les 4 pages, en se posant la question :
+3. Relire une fois les 7 mesures et les 7 visuels, en se posant la question :
    *« est-ce que je sais expliquer ce chiffre avec mes mots ? »*
 
 **Pourquoi**

@@ -47,9 +47,11 @@ sur les ventes.
 2. Quel est le chiffre d'affaires de chaque dépôt ?
 3. Quelle famille de produits rapporte le plus (chiffre d'affaires et
    marge) ?
-4. Qui sont les meilleurs clients ?
-5. Quels dépôts ont le plus de retours et de casse ?
-6. Comment se comparent les livreurs (quantité livrée, nombre de bons) ?
+
+Ces trois questions sont celles qu'on montre dans Power BI. D'autres
+chiffres (les meilleurs clients, les retours par dépôt, la comparaison
+entre livreurs) sont aussi calculés dans le modèle : on peut les sortir
+sur demande, même s'ils n'ont pas leur propre graphique.
 
 ## 6. Les chiffres qu'on suit
 
@@ -85,4 +87,4 @@ les ressources humaines. Ce n'est pas l'objet du cours.
 
 - Ce cahier des charges.
 - Les faits, les dimensions et les deux modèles (étoile et flocon).
-- Le fichier Power BI, avec ses 4 pages.
+- Le fichier Power BI, avec sa page de tableau de bord.
