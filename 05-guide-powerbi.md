@@ -127,6 +127,18 @@ d'erreur.
 **Résultat attendu**
 Aucune icône d'avertissement à côté des noms de colonnes.
 
+> **Piège fréquent : les 3 colonnes créées à l'étape 2 restent souvent en
+> type Texte**, même si elles contiennent des chiffres. Ça ne se voit pas
+> tout de suite : l'erreur n'apparaît que plus tard, à l'étape 8, quand on
+> essaie d'afficher une mesure (message *« La fonction SUM ne peut pas
+> fonctionner avec des valeurs de type String »*). Vérifier précisément
+> `montant_ligne`, `montant_ligne_connu` et `cout_ligne` : clic sur
+> l'en-tête de la colonne, ruban **Outils de colonnes** → **Type de
+> données**, choisir **Nombre décimal**. Si ce n'était pas déjà fait au
+> moment de cette étape, pas besoin de retourner dans Power Query : le
+> changement se fait directement ici, et se répercute tout seul sur les
+> mesures et les visuels déjà créés.
+
 ---
 
 ## Étape 4 — Vérifier (ou créer) les 5 relations
