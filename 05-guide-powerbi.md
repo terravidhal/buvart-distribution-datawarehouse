@@ -201,19 +201,22 @@ dimension, un symbole * du côté de la table de faits).
 
 **Quoi faire**
 Pas besoin de changer de vue : rester dans la vue Modèle (ou la vue
-Données, les deux marchent). Cliquer une fois sur **le titre** de la boîte
-`dim_temps` (juste le nom en haut de la boîte, pas une colonne précise)
-pour sélectionner la table. Un nouvel onglet apparaît alors en haut, à côté
-d'Accueil : **« Outils de table »**. Cliquer dessus, puis sur **Marquer
-comme table de dates**, et choisir la colonne `date_complete` dans la
-fenêtre qui s'ouvre.
+Données, les deux marchent). Clic droit sur le titre de la table
+`dim_temps` → **Marquer en tant que table de dates**. Dans la fenêtre qui
+s'ouvre (version récente de Power BI) : faire glisser l'interrupteur sur
+**« Activé »**, choisir `date_complete` dans la liste qui apparaît, puis
+**Enregistrer**.
 
 **Pourquoi**
 Ça dit à Power BI que cette table sert de calendrier, ce qui est
 nécessaire pour comparer deux années plus tard si besoin.
 
 **Résultat attendu**
-Un petit calendrier apparaît à côté du nom de `dim_temps`.
+Selon la version de Power BI, un petit calendrier peut apparaître à côté
+du nom de `dim_temps` — mais ce n'est pas toujours visible. La vérification
+fiable : rouvrir le clic droit → **Marquer en tant que table de dates** ;
+si l'interrupteur est déjà sur **« Activé »** avec `date_complete`
+sélectionné, c'est que ça a bien été enregistré.
 
 ---
 
