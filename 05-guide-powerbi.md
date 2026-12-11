@@ -338,6 +338,22 @@ sans se perdre que 4 pages séparées. Les autres chiffres qu'on a calculés
 demandés à l'oral, on peut toujours construire un visuel en direct pour
 les montrer.
 
+> **Qui choisit Axe X / Axe Y ?** Power BI reconnaît le *type* du champ
+> (texte ou date → catégorie, nombre → valeur), mais le nom de la zone
+> dépend du visuel choisi, pas de nos données. Sur un graphique en courbe
+> ou en colonnes verticales : Axe X = la catégorie (le temps), Valeurs =
+> la mesure — exactement la règle du collège (la variable qui varie en X,
+> le résultat mesuré en Y). Sur un graphique à **barres groupées**
+> (horizontales, comme nos visuels 6 et 7), Power BI inverse les noms :
+> la catégorie s'appelle « Axe Y » et la valeur « Axe X », simplement
+> parce que les barres sont couchées. La logique ne change pas, seul le
+> nom de la zone change.
+>
+> **Le design par défaut suffit.** Pas besoin de changer les couleurs ni
+> le style : des visuels sobres sont plus faciles à défendre à l'oral
+> qu'un thème personnalisé qu'on devrait justifier. Vérifier juste que
+> rien ne se chevauche et que le texte reste lisible.
+
 ---
 
 ## Étape 9 — Préparer la démonstration en direct
