@@ -1,0 +1,61 @@
+id_client,code_client,nom_client,type_client,ville,region,telephone,date_creation,date_mise_a_jour
+1,CLI-0001,Boutique Chez Nadia,Boutique de quartier,Douala,Littoral,+237 6 41 50 79 29,2024-12-01,2026-12-31
+2,CLI-0002,Restaurant Le Wouri,Restaurant,Douala,Littoral,+237 6 19 47 35 95,2024-12-01,2026-12-31
+3,CLI-0003,Supérette Bonabéri,Supérette,Douala,Littoral,+237 6 20 82 88 94,2024-12-01,2026-12-31
+4,CLI-0004,Boutique Chez Émile,Boutique de quartier,Douala,Littoral,+237 6 28 31 19 82,2024-12-01,2026-12-31
+5,CLI-0005,Restaurant Chez Paul,Restaurant,Douala,Littoral,+237 6 94 63 84 74,2024-12-01,2026-12-31
+6,CLI-0006,Supérette Akwa,Supérette,Douala,Littoral,+237 6 89 44 51 20,2024-12-01,2026-12-31
+7,CLI-0007,Boutique La Paix,Boutique de quartier,Douala,Littoral,+237 6 10 61 48 48,2024-12-01,2026-12-31
+8,CLI-0008,Hôtel Le Littoral,Hôtel,Douala,Littoral,+237 6 36 38 68 48,2024-12-01,2026-12-31
+9,CLI-0009,Boutique Chez Rose,Boutique de quartier,Douala,Littoral,+237 6 90 90 44 92,2024-12-01,2026-12-31
+10,CLI-0010,Restaurant La Terrasse,Restaurant,Douala,Littoral,+237 6 69 72 55 23,2024-12-01,2026-12-31
+11,CLI-0011,Supérette Maképé,Supérette,Douala,Littoral,+237 6 20 13 87 76,2024-12-01,2026-12-31
+12,CLI-0012,Boutique du Marché,Boutique de quartier,Douala,Littoral,+237 6 12 31 23 68,2024-12-01,2026-12-31
+13,CLI-0013,Restaurant Le Ndolé,Restaurant,Douala,Littoral,+237 6 97 68 91 61,2024-12-01,2026-12-31
+14,CLI-0014,Hôtel Les Palmiers,Hôtel,Douala,Littoral,+237 6 32 44 71 64,2024-12-01,2026-12-31
+15,CLI-0015,Boutique Chez Michel,Boutique de quartier,Douala,Littoral,+237 6 34 86 22 20,2024-12-01,2026-12-31
+16,CLI-0016,Supérette Ndogbong,Supérette,Douala,Littoral,+237 6 37 40 50 47,2024-12-01,2026-12-31
+17,CLI-0017,Boutique La Grâce,Boutique de quartier,Douala,Littoral,+237 6 45 91 26 28,2024-12-01,2026-12-31
+18,CLI-0018,Restaurant Chez Awa,Restaurant,Douala,Littoral,+237 6 39 19 56 98,2024-12-01,2026-12-31
+19,CLI-0019,Boutique Chez Ibrahim,Boutique de quartier,Douala,Littoral,+237 6 91 93 77 23,2024-12-01,2026-12-31
+20,CLI-0020,Supérette La Confiance,Supérette,Edéa,Littoral,+237 6 63 92 58 63,2024-12-01,2026-12-31
+21,CLI-0021,Boutique Chez Solange,Boutique de quartier,Edéa,Littoral,+237 6 78 76 77 13,2024-12-01,2026-12-31
+22,CLI-0022,Restaurant Le Palmier,Restaurant,Edéa,Littoral,+237 6 86 76 23 74,2024-12-01,2026-12-31
+23,CLI-0023,Boutique du Pont,Boutique de quartier,Nkongsamba,Littoral,+237 6 26 72 29 66,2024-12-01,2026-12-31
+24,CLI-0024,Supérette Nkongsamba Centre,Supérette,Nkongsamba,Littoral,+237 6 49 83 34 25,2024-12-01,2026-12-31
+25,CLI-0025,Restaurant Chez Mireille,Restaurant,Nkongsamba,Littoral,+237 6 25 52 40 60,2024-12-01,2026-12-31
+26,CLI-0026,Boutique Chez Alphonse,Boutique de quartier,Mbanga,Littoral,+237 6 70 23 68 88,2024-12-01,2026-12-31
+27,CLI-0027,Hôtel La Colombe,Hôtel,Douala,Littoral,+237 6 93 70 29 32,2024-12-01,2026-12-31
+28,CLI-0028,Boutique Chez Chantal,Boutique de quartier,Douala,Littoral,+237 6 73 80 49 96,2024-12-01,2026-12-31
+29,CLI-0029,Supérette Bonapriso,Supérette,Douala,Littoral,+237 6 17 15 59 86,2024-12-01,2026-12-31
+30,CLI-0030,Restaurant Le Kola,Restaurant,Douala,Littoral,+237 6 44 75 24 56,2024-12-01,2026-12-31
+31,CLI-0031,Boutique Chez Aïcha,Boutique de quartier,Yaoundé,Centre,+237 6 89 44 83 73,2024-12-01,2026-12-31
+32,CLI-0032,Restaurant Le Mfoundi,Restaurant,Yaoundé,Centre,+237 6 37 39 99 32,2024-12-01,2026-12-31
+33,CLI-0033,Hôtel La Falaise,Hôtel,Yaoundé,Centre,+237 6 83 88 14 92,2024-12-01,2026-12-31
+34,CLI-0034,Supérette Bastos,Supérette,Yaoundé,Centre,+237 6 55 87 59 33,2024-12-01,2026-12-31
+35,CLI-0035,Boutique Chez Gilbert,Boutique de quartier,Yaoundé,Centre,+237 6 22 92 87 57,2024-12-01,2026-12-31
+36,CLI-0036,Restaurant Chez Sandrine,Restaurant,Yaoundé,Centre,+237 6 14 23 38 69,2024-12-01,2026-12-31
+37,CLI-0037,Supérette Mvog-Mbi,Supérette,Yaoundé,Centre,+237 6 83 62 77 24,2024-12-01,2026-12-31
+38,CLI-0038,Boutique La Promesse,Boutique de quartier,Yaoundé,Centre,+237 6 76 64 70 45,2024-12-01,2026-12-31
+39,CLI-0039,Hôtel Le Mont,Hôtel,Yaoundé,Centre,+237 6 58 74 95 69,2024-12-01,2026-12-31
+40,CLI-0040,Restaurant Le Calao,Restaurant,Yaoundé,Centre,+237 6 68 27 73 12,2024-12-01,2026-12-31
+41,CLI-0041,Boutique Chez Didier,Boutique de quartier,Yaoundé,Centre,+237 6 74 62 44 56,2024-12-01,2026-12-31
+42,CLI-0042,Supérette Nlongkak,Supérette,Yaoundé,Centre,+237 6 49 35 68 91,2024-12-01,2026-12-31
+43,CLI-0043,Boutique du Rond-Point,Boutique de quartier,Mbalmayo,Centre,+237 6 86 69 23 81,2024-12-01,2026-12-31
+44,CLI-0044,Restaurant Chez Marthe,Restaurant,Mbalmayo,Centre,+237 6 38 35 51 21,2024-12-01,2026-12-31
+45,CLI-0045,Supérette Mbalmayo Centre,Supérette,Mbalmayo,Centre,+237 6 13 98 26 15,2024-12-01,2026-12-31
+46,CLI-0046,Boutique Chez Étienne,Boutique de quartier,Obala,Centre,+237 6 75 69 35 48,2024-12-01,2026-12-31
+47,CLI-0047,Restaurant Le Soleil,Restaurant,Obala,Centre,+237 6 76 24 49 62,2024-12-01,2026-12-31
+48,CLI-0048,Boutique Chez Hélène,Boutique de quartier,Bafia,Centre,+237 6 54 63 38 56,2024-12-01,2026-12-31
+49,CLI-0049,Boutique Chez Alice,Boutique de quartier,Bafoussam,Ouest,+237 6 10 24 27 97,2024-12-01,2026-12-31
+50,CLI-0050,Restaurant Le Bambou,Restaurant,Bafoussam,Ouest,+237 6 71 65 86 41,2024-12-01,2026-12-31
+51,CLI-0051,Hôtel Les Étoiles,Hôtel,Bafoussam,Ouest,+237 6 39 56 95 14,2024-12-01,2026-12-31
+52,CLI-0052,Supérette Bafoussam Centre,Supérette,Bafoussam,Ouest,+237 6 19 46 81 71,2024-12-01,2026-12-31
+53,CLI-0053,Boutique Chez Norbert,Boutique de quartier,Bafoussam,Ouest,+237 6 22 44 40 53,2024-12-01,2026-12-31
+54,CLI-0054,Restaurant Chez Yvette,Restaurant,Bafoussam,Ouest,+237 6 56 88 59 44,2024-12-01,2026-12-31
+55,CLI-0055,Boutique La Réussite,Boutique de quartier,Dschang,Ouest,+237 6 74 79 31 53,2024-12-01,2026-12-31
+56,CLI-0056,Supérette Dschang Centre,Supérette,Dschang,Ouest,+237 6 24 95 86 82,2024-12-01,2026-12-31
+57,CLI-0057,Restaurant Le Plateau,Restaurant,Dschang,Ouest,+237 6 18 87 20 96,2024-12-01,2026-12-31
+58,CLI-0058,Boutique Chez Maurice,Boutique de quartier,Mbouda,Ouest,+237 6 36 20 78 94,2024-12-01,2026-12-31
+59,CLI-0059,Supérette Mbouda Centre,Supérette,Mbouda,Ouest,+237 6 85 45 96 56,2024-12-01,2026-12-31
+60,CLI-0060,Restaurant Chez Bernadette,Restaurant,Bangangté,Ouest,+237 6 68 73 14 22,2024-12-01,2026-12-31

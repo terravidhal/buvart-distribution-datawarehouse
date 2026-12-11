@@ -1,0 +1,28 @@
+id_produit,code_produit,nom_produit,categorie,famille,prix_catalogue,unite_mesure,date_creation,date_mise_a_jour
+1,PRD-EAU-01,"Eau minérale plate 0,5 L",Eau plate,Eaux,4000.00,caisse,2024-12-01,2026-12-31
+2,PRD-EAU-02,"Eau minérale plate 1,5 L",Eau plate,Eaux,4500.00,caisse,2024-12-01,2026-12-31
+3,PRD-EAU-03,Eau minérale plate 5 L,Eau plate,Eaux,3500.00,caisse,2024-12-01,2026-12-31
+4,PRD-EAU-04,"Eau de source plate 1,5 L",Eau plate,Eaux,4800.00,caisse,2024-12-01,2026-12-31
+5,PRD-EAU-05,Eau minérale gazeuse 1 L,Eau gazeuse,Eaux,5000.00,caisse,2024-12-01,2026-12-31
+6,PRD-EAU-06,Eau gazeuse citron 1 L,Eau gazeuse,Eaux,5200.00,caisse,2024-12-01,2026-12-31
+7,PRD-SOD-01,Soda cola 33 cl,Colas,Sodas,6000.00,caisse,2024-12-01,2026-12-31
+8,PRD-SOD-02,"Soda cola 1,5 L",Colas,Sodas,6500.00,caisse,2024-12-01,2026-12-31
+9,PRD-SOD-03,Cola light 33 cl,Colas,Sodas,6200.00,caisse,2024-12-01,2026-12-31
+10,PRD-SOD-04,Soda orange 33 cl,Sodas aux fruits,Sodas,5800.00,caisse,2024-12-01,2026-12-31
+11,PRD-SOD-05,Soda citron 33 cl,Sodas aux fruits,Sodas,5800.00,caisse,2024-12-01,2026-12-31
+12,PRD-SOD-06,"Soda ananas 1,5 L",Sodas aux fruits,Sodas,6800.00,caisse,2024-12-01,2026-12-31
+13,PRD-SOD-07,Soda tropico 33 cl,Sodas aux fruits,Sodas,6000.00,caisse,2024-12-01,2026-12-31
+14,PRD-SOD-08,Limonade citron 1 L,Limonades,Sodas,5600.00,caisse,2024-12-01,2026-12-31
+15,PRD-SOD-09,Limonade gingembre 33 cl,Limonades,Sodas,5900.00,caisse,2024-12-01,2026-12-31
+16,PRD-JUS-01,Jus d'orange 1 L,Agrumes,Jus,7500.00,caisse,2024-12-01,2026-12-31
+17,PRD-JUS-02,Jus de citron 1 L,Agrumes,Jus,7200.00,caisse,2024-12-01,2026-12-31
+18,PRD-JUS-03,Jus de pamplemousse 1 L,Agrumes,Jus,7800.00,caisse,2024-12-01,2026-12-31
+19,PRD-JUS-04,Jus d'ananas 1 L,Jus tropicaux,Jus,7600.00,caisse,2024-12-01,2026-12-31
+20,PRD-JUS-05,Jus de mangue 1 L,Jus tropicaux,Jus,7400.00,caisse,2024-12-01,2026-12-31
+21,PRD-JUS-06,Jus de goyave 1 L,Jus tropicaux,Jus,7300.00,caisse,2024-12-01,2026-12-31
+22,PRD-JUS-07,Nectar de mangue 1 L,Nectars,Jus,7000.00,caisse,2024-12-01,2026-12-31
+23,PRD-JUS-08,Nectar de fruit de la passion 1 L,Nectars,Jus,7100.00,caisse,2024-12-01,2026-12-31
+24,PRD-ENE-01,Boisson énergisante 25 cl,Énergisantes,Énergisants,9000.00,caisse,2024-12-01,2026-12-31
+25,PRD-ENE-02,Boisson énergisante 50 cl,Énergisantes,Énergisants,10500.00,caisse,2024-12-01,2026-12-31
+26,PRD-ENE-03,Boisson sportive citron 50 cl,Boissons sportives,Énergisants,8500.00,caisse,2024-12-01,2026-12-31
+27,PRD-ENE-04,Boisson sportive orange 50 cl,Boissons sportives,Énergisants,8600.00,caisse,2024-12-01,2026-12-31

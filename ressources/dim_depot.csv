@@ -1,0 +1,4 @@
+id_depot,code_depot,nom_depot,ville,region,responsable,date_creation,date_mise_a_jour
+1,DEP-DLA,Dépôt de Douala,Douala,Littoral,Mme Clarisse Mballa,2024-12-01,2026-12-31
+2,DEP-YDE,Dépôt de Yaoundé,Yaoundé,Centre,M. André Etoundi,2024-12-01,2026-12-31
+3,DEP-BFX,Dépôt de Bafoussam,Bafoussam,Ouest,Mme Delphine Tchoumi,2024-12-01,2026-12-31
