@@ -128,12 +128,12 @@ Aucune icône d'avertissement à côté des noms de colonnes.
 
 ---
 
-## Étape 4 — Créer les 5 relations
+## Étape 4 — Vérifier (ou créer) les 5 relations
 
 **Quoi faire**
-Aller dans la vue **Modèle** (icône avec des traits, à gauche). Si Power BI
-n'a pas déjà tracé les traits, les faire à la souris, de chaque dimension
-vers la table de faits :
+Aller dans la vue **Modèle** (la 3e icône de la bande verticale à gauche :
+des cases reliées par des traits). Vérifier qu'il existe bien un trait
+entre chaque dimension et la table de faits :
 
 | De | Vers |
 |---|---|
@@ -143,10 +143,53 @@ vers la table de faits :
 | `dim_livreur.id_livreur` | `fait_vente_livraison.id_livreur` |
 | `dim_depot.id_depot` | `fait_vente_livraison.id_depot` |
 
-**Pourquoi**
-C'est exactement le schéma en étoile du cahier des charges : chaque
-dimension est reliée une fois à la table des faits, et les dimensions ne
-sont reliées entre elles.
+**Si les 5 traits sont déjà là, pourquoi ?**
+Un fichier CSV est juste un tableau de texte : il ne contient aucune
+« liaison » enregistrée nulle part, contrairement à une vraie base de
+données. Power BI les a devinées tout seul, à l'import, en remarquant que
+`id_temps` (par exemple) porte **le même nom** dans `dim_temps` et dans
+`fait_vente_livraison`, et que les valeurs correspondent bien. C'est une
+aide automatique, pas une liaison qui existait dans les fichiers. C'est
+pour ça que l'étape 3 (vérifier les types) est importante : si une
+colonne-clé a un mauvais type, Power BI peut rater la relation ou la créer
+dans le mauvais sens.
+
+**Si un trait manque, comment le créer à la main**
+Dans la vue Modèle, cliquer sur la colonne `id_temps` de `dim_temps` (dans
+l'en-tête de la table), maintenir le clic, glisser jusqu'à la colonne
+`id_temps` de `fait_vente_livraison`, puis relâcher. Power BI affiche une
+fenêtre de confirmation : vérifier que les deux bonnes colonnes sont
+choisies, valider. Refaire pour les 4 autres.
+
+**Comment on sait que c'est « 1 vers plusieurs », et pas l'inverse**
+Ça ne se décide pas au hasard : ça se lit dans les données elles-mêmes.
+
+- Dans `dim_temps`, la colonne `id_temps` **ne se répète jamais** : il y a
+  exactement une ligne par jour (730 lignes pour 730 jours). C'est une
+  **clé primaire** : elle identifie une seule ligne, de façon unique.
+- Dans `fait_vente_livraison`, la même valeur d'`id_temps` **revient sur
+  des milliers de lignes** : toutes les livraisons faites ce jour-là. C'est
+  une **clé étrangère** : elle pointe vers une ligne de `dim_temps`, mais
+  elle peut se répéter.
+
+**La règle générale** : la table où la clé ne se répète jamais est le
+côté « **1** » ; la table où la clé se répète est le côté « **plusieurs**
+(`*`) ». On applique exactement le même raisonnement aux 4 autres
+relations : un produit (`dim_produit`), un client (`dim_client`), un
+livreur (`dim_livreur`) et un dépôt (`dim_depot`) sont chacun une seule
+ligne dans leur table, mais apparaissent sur de nombreuses lignes de
+livraison.
+
+**Le but de tout ça**
+Une relation dit à Power BI : « ces lignes de `fait_vente_livraison`
+appartiennent à cette ligne de `dim_produit` ». Sans elle, impossible de
+répondre à une question comme « le chiffre d'affaires du dépôt de
+Douala » : Power BI ne saurait pas quelles lignes de livraison compter.
+Grâce aux 5 relations, cliquer sur un élément d'une dimension (un dépôt,
+un mois, un produit) filtre automatiquement toutes les lignes concernées
+dans la table de faits, sur toutes les pages du rapport. C'est aussi ce
+qui évite de recopier le nom du client ou du produit sur chaque ligne de
+livraison : cette information reste une seule fois dans sa dimension.
 
 **Résultat attendu**
 5 traits visibles, tous en « 1 vers plusieurs » (un symbole 1 du côté de la
