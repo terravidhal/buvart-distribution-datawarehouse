@@ -358,22 +358,37 @@ les montrer.
 
 ## Étape 9 — Préparer la démonstration en direct
 
-Pendant l'oral, montrer, dans cet ordre, sur l'unique page :
-1. **Cliquer sur un dépôt** dans le graphique en barres par dépôt → les
-   cartes et les autres graphiques se filtrent tout seuls (c'est un
-   **slice**).
-2. **Cliquer sur l'année 2026 dans la hiérarchie Calendrier** du graphique
-   en courbe, puis sur **+** pour descendre au trimestre, puis au mois
-   (c'est le **drill-down**) ; cliquer sur **−** pour remonter (le
-   **roll-up**).
-3. **Cliquer sur un dépôt, puis en gardant Ctrl enfoncé cliquer sur une
-   famille** dans le graphique par famille, pour montrer qu'on peut croiser
-   deux dimensions en même temps (c'est le **dice**). Cliquer à nouveau sur
-   la même barre pour enlever le filtre.
+**La seule chose à montrer en direct : le clic qui filtre tout.**
+Cliquer sur un dépôt dans le graphique en barres par dépôt → les 4 cartes
+et les autres graphiques se filtrent tout seuls, sans rien reconstruire.
+Cliquer une seconde fois sur la même barre pour enlever le filtre. C'est
+tout ce qu'on prépare comme manipulation en direct — pas besoin
+d'enchaîner drill-down et dice si on n'est pas à l'aise avec.
 
-**Pourquoi**
-Ce sont les opérations d'analyse du cours (Chap. 2) : montrer qu'on sait
-les refaire soi-même, en direct, compte davantage qu'une belle page figée.
+**Pourquoi tout bouge quand on clique**
+C'est exactement la conséquence des 5 relations de l'étape 4. En cliquant
+sur un dépôt dans `dim_depot`, Power BI ne garde que les lignes de
+`fait_vente_livraison` reliées à ce dépôt (grâce à la relation
+`dim_depot.id_depot` → `fait_vente_livraison.id_depot`) ; comme les 7
+mesures et tous les visuels sont calculés sur cette même table de faits,
+ils se recalculent tous automatiquement sur ce sous-ensemble. C'est ce
+qu'on appelle un **slice** (une tranche) dans le cours.
+
+**Ce qu'on dit sur chaque visuel pendant la présentation**
+
+| Visuel | Ce qu'on dit |
+|---|---|
+| 4 cartes | « Voici nos quatre chiffres clés sur toute la période : le chiffre d'affaires, la marge, le nombre de livraisons et la quantité livrée. » |
+| Courbe CA par mois | « On voit l'évolution du chiffre d'affaires mois par mois sur les deux années. » |
+| Barres CA par dépôt | « On compare le chiffre d'affaires des trois dépôts — c'est aussi ce qu'on utilise pour montrer le filtrage. » |
+| Barres CA par famille | « On voit quelle famille de produits rapporte le plus. » |
+
+**Si le drill-down ou le dice sont demandés à l'oral**
+Pas besoin de les faire en direct : il suffit de savoir les **définir**
+avec ses mots (déjà dans `04-questions-oral.md`) — par exemple : « le
+drill-down, c'est descendre du détail général au détail fin, comme de
+l'année au mois ; on ne l'a pas démontré en direct pour rester simple,
+mais la hiérarchie Calendrier le permettrait. »
 
 ---
 
