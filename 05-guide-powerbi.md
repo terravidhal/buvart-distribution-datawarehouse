@@ -200,8 +200,13 @@ dimension, un symbole * du côté de la table de faits).
 ## Étape 5 — Marquer la table de dates
 
 **Quoi faire**
-Cliquer sur la table `dim_temps`, ruban **Outils de table** → **Marquer
-comme table de dates**, choisir la colonne `date_complete`.
+Pas besoin de changer de vue : rester dans la vue Modèle (ou la vue
+Données, les deux marchent). Cliquer une fois sur **le titre** de la boîte
+`dim_temps` (juste le nom en haut de la boîte, pas une colonne précise)
+pour sélectionner la table. Un nouvel onglet apparaît alors en haut, à côté
+d'Accueil : **« Outils de table »**. Cliquer dessus, puis sur **Marquer
+comme table de dates**, et choisir la colonne `date_complete` dans la
+fenêtre qui s'ouvre.
 
 **Pourquoi**
 Ça dit à Power BI que cette table sert de calendrier, ce qui est
