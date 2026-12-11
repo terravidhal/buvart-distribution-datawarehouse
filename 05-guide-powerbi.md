@@ -84,13 +84,34 @@ Clic sur **Fermer et appliquer** (ruban Accueil) pour revenir à Power BI.
 
 ## Étape 3 — Vérifier les types de colonnes
 
+> **D'abord, sortir de Power Query.** En haut à gauche de l'éditeur Power
+> Query, onglet **Accueil** → bouton **Fermer et appliquer**. Ça ferme la
+> fenêtre Power Query et revient à la fenêtre principale de Power BI — ce
+> n'est pas une perte, le travail est gardé.
+>
+> **Ensuite, trouver la vue Données.** Tout à gauche de la fenêtre
+> principale de Power BI, il y a une bande verticale fine avec 3 icônes
+> empilées (pas le ruban du haut, une colonne sur le bord gauche de
+> l'écran) :
+> 1. une icône de type graphique = **Vue Rapport** (celle qui s'ouvre par
+>    défaut, avec les pages en bas) ;
+> 2. une icône de tableau = **Vue Données** (c'est celle-ci) ;
+> 3. une icône avec des cases reliées par des traits = **Vue Modèle**
+>    (on s'en servira à l'étape 4).
+>
+> Cliquer sur l'icône du tableau (la 2e) pour arriver dans la vue Données.
+
 **Quoi faire**
-Dans la vue **Données** (icône tableau, à gauche), vérifier que :
+Dans la vue **Données**, choisir une table dans la liste « Champs » à
+droite, puis regarder les colonnes du tableau au centre. Vérifier que :
 - `id_temps`, `id_produit`, `id_client`, `id_livreur`, `id_depot` sont en
   **Nombre entier** ;
 - `date_complete` (dans `dim_temps`) est en **Date** ;
 - `quantite_caisses`, `prix_unitaire`, `remise`, `cout_unitaire` et les 3
   nouvelles colonnes sont en **Nombre décimal**.
+
+Pour changer un type : cliquer sur la colonne, puis ruban **Outils de
+colonnes** (en haut) → liste déroulante **Type de données**.
 
 **Pourquoi**
 Les relations entre tables ne marchent que si les colonnes-clés ont le même
