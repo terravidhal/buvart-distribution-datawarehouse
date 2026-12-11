@@ -70,6 +70,16 @@ expliquer : *« on calcule la valeur de chaque ligne avant de l'additionner »*.
 La table `fait_vente_livraison` a maintenant 3 colonnes de plus, à droite.
 Clic sur **Fermer et appliquer** (ruban Accueil) pour revenir à Power BI.
 
+> **Si les 3 colonnes affichent « Error » partout :** c'est un problème de
+> format des nombres, pas la formule. Le CSV écrit les prix avec un point
+> (`3900.00`) ; si Windows est en français, Power Query attend une virgule
+> et lit la colonne comme du texte, donc `texte × nombre` échoue partout.
+> Pour corriger : supprimer les 3 colonnes, sélectionner `quantite_caisses`,
+> `prix_unitaire`, `remise`, `cout_unitaire` (Ctrl + clic), clic droit →
+> **Changer de type** → **Utilisation des paramètres régionaux...** →
+> Type de données **Décimal**, Paramètres régionaux **Anglais (États-Unis)**.
+> Puis recréer les 3 colonnes.
+
 ---
 
 ## Étape 3 — Vérifier les types de colonnes
