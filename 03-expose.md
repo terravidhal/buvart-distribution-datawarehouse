@@ -1,7 +1,7 @@
 ## Slide: Buvart Distribution
 - Construire un entrepôt de données pour suivre les ventes
 - Projet Data Warehouse — MP5 SIGL
-- Groupe : [Noms] — Date : [date de passage]
+- NGUEA ELAME Marsile-Vidhal et KAMGANG SAKUE Ralph Braiton — 11 décembre 2026
 Notes: Bonjour à tous. Nous présentons notre projet d'entrepôt de données pour Buvart Distribution, une entreprise fictive de distribution de boissons. Les données utilisées sont entièrement simulées.
 
 ## Slide: Le problème

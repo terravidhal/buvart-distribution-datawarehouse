@@ -26,6 +26,7 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
+from pptx.enum.shapes import MSO_SHAPE
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -39,6 +40,15 @@ FICHIER_PPTX = BASE_DIR / "Expose-Buvart-Distribution.pptx"
 NOIR = (0x00, 0x00, 0x00)
 GRIS = (0x40, 0x40, 0x40)
 POLICE = "Times New Roman"
+
+NOMS_GROUPE = "NGUEA ELAME Marsile-Vidhal et KAMGANG SAKUE Ralph Braiton"
+DATE_PASSAGE = "11 décembre 2026"
+
+# Couleurs du theme PowerPoint (sobre : un bleu-nuit en accent, reste en blanc/gris)
+PPT_PRINCIPAL = (0x0D, 0x3B, 0x4F)
+PPT_ACCENT = (0x3E, 0x92, 0xB0)
+PPT_TEXTE = (0x2A, 0x2A, 0x2A)
+PPT_BLANC = (0xFF, 0xFF, 0xFF)
 
 
 def lire_texte(chemin):
@@ -251,8 +261,8 @@ def ajouter_page_de_garde(doc):
     doc.add_paragraph()
     doc.add_paragraph()
     for etiquette, valeur in [
-        ("Groupe", "____________________________________"),
-        ("Date de passage", "____________________________________"),
+        ("Groupe", NOMS_GROUPE),
+        ("Date de passage", DATE_PASSAGE),
     ]:
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -329,11 +339,20 @@ def lire_diapositives():
     return diapos
 
 
-def formater(run, taille, gras=False, couleur=NOIR, police=POLICE):
+def formater(run, taille, gras=False, couleur=NOIR, police="Calibri"):
     run.font.name = police
     run.font.size = Pt(taille)
     run.font.bold = gras
     run.font.color.rgb = RGBColor(*couleur)
+
+
+def ajouter_rectangle(slide, x, y, largeur, hauteur, couleur):
+    forme = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, x, y, largeur, hauteur)
+    forme.fill.solid()
+    forme.fill.fore_color.rgb = RGBColor(*couleur)
+    forme.line.fill.background()
+    forme.shadow.inherit = False
+    return forme
 
 
 def construire_pptx():
@@ -342,11 +361,17 @@ def construire_pptx():
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     layout_vide = prs.slide_layouts[6]
+    largeur = prs.slide_width
+    hauteur = prs.slide_height
 
     for index, diapo in enumerate(diapos):
         slide = prs.slides.add_slide(layout_vide)
 
         if index == 0:
+            # Diapo de titre : fond en couleur pleine, texte blanc
+            ajouter_rectangle(slide, 0, 0, largeur, hauteur, PPT_PRINCIPAL)
+            ajouter_rectangle(slide, 0, Inches(4.55), largeur, Pt(3), PPT_ACCENT)
+
             boite = slide.shapes.add_textbox(Inches(1), Inches(2.6), Inches(11.3), Inches(1.3))
             cadre = boite.text_frame
             cadre.word_wrap = True
@@ -354,9 +379,9 @@ def construire_pptx():
             p.alignment = PP_ALIGN.CENTER
             run = p.add_run()
             run.text = diapo["titre"]
-            formater(run, 40, gras=True)
+            formater(run, 40, gras=True, couleur=PPT_BLANC)
 
-            boite2 = slide.shapes.add_textbox(Inches(1), Inches(4.0), Inches(11.3), Inches(2.2))
+            boite2 = slide.shapes.add_textbox(Inches(1), Inches(4.75), Inches(11.3), Inches(2.0))
             cadre2 = boite2.text_frame
             cadre2.word_wrap = True
             premier = True
@@ -366,17 +391,22 @@ def construire_pptx():
                 p.alignment = PP_ALIGN.CENTER
                 run = p.add_run()
                 run.text = puce
-                formater(run, 20, gras=False, couleur=GRIS)
+                formater(run, 18, gras=False, couleur=PPT_BLANC)
         else:
-            boite_titre = slide.shapes.add_textbox(Inches(0.7), Inches(0.5), Inches(11.9), Inches(0.9))
+            # Bande de titre en couleur, contenu sur fond blanc
+            ajouter_rectangle(slide, 0, 0, largeur, Inches(1.15), PPT_PRINCIPAL)
+            ajouter_rectangle(slide, 0, Inches(1.15), largeur, Pt(3), PPT_ACCENT)
+
+            boite_titre = slide.shapes.add_textbox(Inches(0.6), Inches(0.22), Inches(11.5), Inches(0.75))
             cadre = boite_titre.text_frame
+            cadre.word_wrap = True
             p = cadre.paragraphs[0]
             run = p.add_run()
             run.text = diapo["titre"]
-            formater(run, 30, gras=True)
+            formater(run, 28, gras=True, couleur=PPT_BLANC)
 
-            largeur_texte = Inches(6.0) if diapo["image"] else Inches(11.9)
-            boite_corps = slide.shapes.add_textbox(Inches(0.7), Inches(1.8), largeur_texte, Inches(5.0))
+            largeur_texte = Inches(6.1) if diapo["image"] else Inches(11.9)
+            boite_corps = slide.shapes.add_textbox(Inches(0.7), Inches(1.75), largeur_texte, Inches(5.0))
             cadre = boite_corps.text_frame
             cadre.word_wrap = True
             premier = True
@@ -384,14 +414,30 @@ def construire_pptx():
                 p = cadre.paragraphs[0] if premier else cadre.add_paragraph()
                 premier = False
                 p.space_after = Pt(14)
-                run = p.add_run()
-                run.text = "• " + puce
-                formater(run, 24, gras=False)
+                run_puce = p.add_run()
+                run_puce.text = "●  "
+                formater(run_puce, 22, gras=False, couleur=PPT_ACCENT)
+                run_texte = p.add_run()
+                run_texte.text = puce
+                formater(run_texte, 22, gras=False, couleur=PPT_TEXTE)
 
             if diapo["image"]:
                 chemin = BASE_DIR / diapo["image"]
                 if chemin.exists():
-                    image = slide.shapes.add_picture(str(chemin), Inches(7.0), Inches(1.7), width=Inches(5.6))
+                    image = slide.shapes.add_picture(str(chemin), Inches(7.1), Inches(1.9), width=Inches(5.6))
+
+            # Pied de page discret : nom du projet et numero de diapo
+            pied = slide.shapes.add_textbox(Inches(0.6), Inches(7.05), Inches(10.0), Inches(0.35))
+            run = pied.text_frame.paragraphs[0].add_run()
+            run.text = "Buvart Distribution — Projet Data Warehouse"
+            formater(run, 10, couleur=(0x90, 0x90, 0x90))
+
+            numero = slide.shapes.add_textbox(Inches(12.3), Inches(7.05), Inches(0.8), Inches(0.35))
+            p_num = numero.text_frame.paragraphs[0]
+            p_num.alignment = PP_ALIGN.RIGHT
+            run = p_num.add_run()
+            run.text = str(index + 1)
+            formater(run, 10, couleur=(0x90, 0x90, 0x90))
 
         if diapo["notes"]:
             slide.notes_slide.notes_text_frame.text = diapo["notes"]
