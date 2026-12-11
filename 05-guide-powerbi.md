@@ -102,8 +102,13 @@ Clic sur **Fermer et appliquer** (ruban Accueil) pour revenir à Power BI.
 > Cliquer sur l'icône du tableau (la 2e) pour arriver dans la vue Données.
 
 **Quoi faire**
-Dans la vue **Données**, choisir une table dans la liste « Champs » à
-droite, puis regarder les colonnes du tableau au centre. Vérifier que :
+Dans la vue **Données**, le panneau **« Champs »** à droite liste **le nom
+de toutes les tables** (`dim_temps`, `dim_produit`, `dim_client`,
+`dim_livreur`, `dim_depot`, `fait_vente_livraison`), chacune avec une
+petite icône de tableau. Le tableau au centre ne montre qu'**une seule
+table à la fois** : clique sur un nom de table dans cette liste pour
+l'afficher, puis vérifie ses colonnes ; recommence pour chacune des 6
+tables. Vérifier que :
 - `id_temps`, `id_produit`, `id_client`, `id_livreur`, `id_depot` sont en
   **Nombre entier** ;
 - `date_complete` (dans `dim_temps`) est en **Date** ;
